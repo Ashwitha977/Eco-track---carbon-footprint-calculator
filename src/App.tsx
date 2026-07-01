@@ -1,81 +1,45 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
-import { DataProvider } from './context/DataContext';
-import { SettingsProvider } from './context/SettingsContext';
-import AppLayout from './components/AppLayout';
-import ProtectedRoute from './components/ProtectedRoute';
-import Landing from './pages/Landing';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import Transactions from './pages/Transactions';
-import Budget from './pages/Budget';
-import Reports from './pages/Reports';
-import Profile from './pages/Profile';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import LandingPage from '@/pages/LandingPage';
+import CalculatorPage from '@/pages/CalculatorPage';
+import DashboardPage from '@/pages/DashboardPage';
+import TipsPage from '@/pages/TipsPage';
+import ProfilePage from '@/pages/ProfilePage';
+import AboutPage from '@/pages/AboutPage';
+import NotFoundPage from '@/pages/NotFoundPage';
+import './App.css';
+
+function AppLayout() {
+  const location = useLocation();
+  const knownPaths = ['/', '/calculator', '/dashboard', '/tips', '/profile', '/about'];
+  const isKnown = knownPaths.includes(location.pathname);
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {isKnown && <Navbar />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/calculator" element={<CalculatorPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/tips" element={<TipsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      {isKnown && <Footer />}
+      <Toaster position="top-right" richColors />
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <SettingsProvider>
-      <AuthProvider>
-        <DataProvider>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route
-              path="/dashboard"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <Dashboard />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/transactions"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <Transactions />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/budget"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <Budget />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/reports"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <Reports />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <Profile />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </DataProvider>
-      </AuthProvider>
-    </SettingsProvider>
+    <Router>
+      <AppLayout />
+    </Router>
   );
 }
