@@ -1,3 +1,30 @@
+export type TransactionType = "income" | "expense";
+
+export interface Transaction {
+  id: string;
+  type: TransactionType;
+  amount: number;
+  category: string;
+  description: string;
+  date: string;
+  createdAt: number;
+}
+
+export interface Budget {
+  id: string;
+  category: string;
+  limit: number;
+  month: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  createdAt: number;
+}
+
 export interface CalculatorFormData {
   // Transportation
   transportType: string;
@@ -36,7 +63,7 @@ export interface CarbonResult {
   waste: number;
   shopping: number;
   score: number;
-  status: 'Low' | 'Moderate' | 'High';
+  status: "Low" | "Moderate" | "High";
 }
 
 export interface SavedReport {
@@ -50,11 +77,18 @@ export interface EcoTip {
   id: string;
   title: string;
   description: string;
-  category: 'Transport' | 'Energy' | 'Food' | 'Water' | 'Waste' | 'Shopping' | 'Lifestyle';
-  difficulty: 'Easy' | 'Medium' | 'Hard';
+  category:
+    | "Transport"
+    | "Energy"
+    | "Food"
+    | "Water"
+    | "Waste"
+    | "Shopping"
+    | "Lifestyle";
+  difficulty: "Easy" | "Medium" | "Hard";
   impactKg: number;
   annualSavings: number;
-  priority: 'High' | 'Medium' | 'Low';
+  priority: "High" | "Medium" | "Low";
   icon: string;
 }
 
